@@ -1,0 +1,22 @@
+{
+  "templateId": "next-pet-boarding",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "722a3d22a7a2e5e25c5a7e37ea14e268eefc1aa95b43dd2847500cd1ebea4cd5",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 279325
+    },
+    {
+      "mode": "dark",
+      "sha256": "df6d32a6c9e775885e96cef858f0e2dc532d94fbbb988c8073c46ec82132f05c",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 253378
+    }
+  ]
+}

@@ -28,6 +28,28 @@ site.config.json. Keep the provisioner's config shape: name, description, domain
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
+## This site: Whiskers & Wags Pet Resort
+
+Gallery sample `next-pet-boarding` (fictitious details). File ownership for future edits:
+
+- Copy and composition: `app/page.tsx` (Home), `app/suites/page.tsx`, `app/day/page.tsx`,
+  `app/requirements/page.tsx`, `app/contact/page.tsx`, `app/not-found.tsx`.
+- Typed content, validated by `lib/content-checks.ts` (build and `tests/content.test.ts`):
+  `content/business.ts` (contact, address, front desk hours, Contact copy), `content/suites.ts`,
+  `content/daycare.ts`, `content/extras.ts`, `content/schedule.ts`, `content/requirements.ts`,
+  `content/webcam.ts`, `content/guestbook.ts`. `lib/content.ts` gathers them.
+- Section components: `components/home-sections.tsx`, `suites-sections.tsx`, `day-sections.tsx`,
+  `requirements-sections.tsx`, `contact-sections.tsx`, shared `ui.tsx`; shell in `site-header.tsx`
+  (`NAV`), `mobile-menu.tsx`, `site-footer.tsx`, `page-head.tsx`.
+- Artwork: `components/art/` (porch scene, key fobs and rack, quilt, yard cam window, vignettes, icons). The hero, yard cam
+  window and daycare lead use painted watercolour images in `public/` (`hero-*.jpg`, `yard-cam.jpg`, `daycare-lead.jpg`).
+  Art reads colour tokens only; keep new pieces in the same 2.5px outline, flat-fill style.
+- Browser-only behaviour: `components/live-status.tsx` (front desk and yard cam), `species-filter.tsx`,
+  `register.tsx`; time logic in `lib/status.ts` (tests in `tests/status.test.ts`).
+- The yard cam feed is never embedded or linked. Copy describes enquiries; `tests/content.test.ts`
+  rejects booking or payment wording.
+- `public/og.png` is generated from the built Home page's art; regenerate it if the porch scene or name changes.
+
 ## Styling: Tailwind CSS v4
 
 Use utilities in components. `app/tailwind.input.css` owns tokens, theme mappings, base styles, small

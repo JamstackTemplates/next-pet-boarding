@@ -1,112 +1,387 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Whiskers & Wags: "Country guesthouse: quilt, key fobs and the guest register".
+ * Light is daylight wallpaper; dark is the same house after hours with the lamps on.
+ * Colour tokens are defined three times (light, automatic dark, explicit dark) and mapped below.
+ */
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --text: #172033;
-  --muted: #526078;
-  --accent: #2457a7;
-  --accent-ink: #2457a7;
-  --on-accent: #ffffff;
-  --line: #c7cfdb;
-  --focus: #2457a7;
-  --map-filter: none;
+  --paper: #FBF3E4;
+  --paper-deep: #F2E1C2;
+  --surface: #FFFAF1;
+  --ink: #3A2A22;
+  --muted: #6E5646;
+  --line: #D9C3A0;
+  --primary: #A23E48;
+  --primary-hover: #862F39;
+  --on-primary: #FFFFFF;
+  --link: #A23E48;
+  --brass: #B8893A;
+  --brass-light: #E3C27C;
+  --quilt: #6F8FA6;
+  --quilt-soft: #C9D6DF;
+  --mustard: #E0A93B;
+  --focus: #862F39;
+  --stitch: rgba(110, 86, 70, 0.45);
+  --sprig: rgba(111, 143, 166, 0.22);
+  --rule: rgba(111, 143, 166, 0.32);
+  --margin-rule: rgba(162, 62, 72, 0.55);
+  --wood: #9A6845;
+  --wood-dark: #6E4630;
+  --wood-grain: rgba(58, 42, 34, 0.18);
+  --night: #2E2430;
+  --night-deep: #231B25;
+  --night-ink: #F4E7D3;
+  --night-muted: #CDB9A4;
+  --sky-top: #EFB98F;
+  --sky-low: #F8E1BE;
+  --sun: #F6D58A;
+  --mountain-far: #D3A487;
+  --mountain-near: #B9785C;
+  --pine: #5F6B57;
+  --ground: #D6C79B;
+  --house: #A9BDCB;
+  --house-shade: #8EA4B4;
+  --trim: #FFFAF1;
+  --roof: #6E3B35;
+  --window: #F6C25C;
+  --window-dim: #F9DFA0;
+  --fob-raspberry: #A23E48;
+  --fob-quilt: #45667E;
+  --fob-cocoa: #5C3D2E;
+  --fob-plum: #6A3E5E;
+  --fob-ink: #FFF4E0;
+  --card-shadow: 0 1px 0 rgba(58, 42, 34, 0.06), 0 14px 30px -18px rgba(58, 42, 34, 0.45);
+  --grain-opacity: 0.05;
+  --map-filter: sepia(.15);
+  --stars: 0;
+  --pen: #3F5F77;
+  --dog: #C68A52;
+  --dog-shade: #9C6537;
+  --silhouette: #3A2A22;
+  --patch-a: #A23E48;
+  --patch-b: #6F8FA6;
+  --patch-c: #E0A93B;
+  --patch-d: #F2E1C2;
+  --patch-e: #8C6A8A;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
  :root:not(.light) {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --paper: #1E1613;
+  --paper-deep: #271D18;
+  --surface: #30241E;
+  --ink: #F4E7D3;
+  --muted: #C8B29A;
+  --line: #4A3A30;
+  --primary: #B4434F;
+  --primary-hover: #93323D;
+  --on-primary: #FFFFFF;
+  --link: #E58A93;
+  --brass: #D2A257;
+  --brass-light: #F0CF86;
+  --quilt: #5D7A8E;
+  --quilt-soft: #34404A;
+  --mustard: #F0BE5C;
+  --focus: #F0BE5C;
+  --stitch: rgba(200, 178, 154, 0.38);
+  --sprig: rgba(122, 156, 180, 0.16);
+  --rule: rgba(122, 156, 180, 0.22);
+  --margin-rule: rgba(229, 138, 147, 0.5);
+  --wood: #6E4A33;
+  --wood-dark: #4E3222;
+  --wood-grain: rgba(0, 0, 0, 0.28);
+  --night: #15100E;
+  --night-deep: #0F0B0A;
+  --night-ink: #F4E7D3;
+  --night-muted: #C8B29A;
+  --sky-top: #141A2C;
+  --sky-low: #2E2B42;
+  --sun: #F3E6C4;
+  --mountain-far: #3F3138;
+  --mountain-near: #33262A;
+  --pine: #232A24;
+  --ground: #2B261D;
+  --house: #3E4E5C;
+  --house-shade: #33414D;
+  --trim: #CDBBA5;
+  --roof: #3A2420;
+  --window: #F0BE5C;
+  --window-dim: #F7D58C;
+  --fob-raspberry: #B4434F;
+  --fob-quilt: #4E7290;
+  --fob-cocoa: #6E4A37;
+  --fob-plum: #7A4A6C;
+  --fob-ink: #FFF4E0;
+  --card-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 34px -18px rgba(0, 0, 0, 0.8);
+  --grain-opacity: 0.07;
+  --map-filter: grayscale(.3) brightness(.8) sepia(.2);
+  --stars: .9;
+  --pen: #A9C6DB;
+  --dog: #B27C4B;
+  --dog-shade: #845532;
+  --silhouette: #1A1210;
+  --patch-a: #9A3C46;
+  --patch-b: #4E6C80;
+  --patch-c: #C99A3E;
+  --patch-d: #4A3A30;
+  --patch-e: #6E506C;
   color-scheme: dark;
  }
 }
 :root.dark {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --paper: #1E1613;
+  --paper-deep: #271D18;
+  --surface: #30241E;
+  --ink: #F4E7D3;
+  --muted: #C8B29A;
+  --line: #4A3A30;
+  --primary: #B4434F;
+  --primary-hover: #93323D;
+  --on-primary: #FFFFFF;
+  --link: #E58A93;
+  --brass: #D2A257;
+  --brass-light: #F0CF86;
+  --quilt: #5D7A8E;
+  --quilt-soft: #34404A;
+  --mustard: #F0BE5C;
+  --focus: #F0BE5C;
+  --stitch: rgba(200, 178, 154, 0.38);
+  --sprig: rgba(122, 156, 180, 0.16);
+  --rule: rgba(122, 156, 180, 0.22);
+  --margin-rule: rgba(229, 138, 147, 0.5);
+  --wood: #6E4A33;
+  --wood-dark: #4E3222;
+  --wood-grain: rgba(0, 0, 0, 0.28);
+  --night: #15100E;
+  --night-deep: #0F0B0A;
+  --night-ink: #F4E7D3;
+  --night-muted: #C8B29A;
+  --sky-top: #141A2C;
+  --sky-low: #2E2B42;
+  --sun: #F3E6C4;
+  --mountain-far: #3F3138;
+  --mountain-near: #33262A;
+  --pine: #232A24;
+  --ground: #2B261D;
+  --house: #3E4E5C;
+  --house-shade: #33414D;
+  --trim: #CDBBA5;
+  --roof: #3A2420;
+  --window: #F0BE5C;
+  --window-dim: #F7D58C;
+  --fob-raspberry: #B4434F;
+  --fob-quilt: #4E7290;
+  --fob-cocoa: #6E4A37;
+  --fob-plum: #7A4A6C;
+  --fob-ink: #FFF4E0;
+  --card-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 34px -18px rgba(0, 0, 0, 0.8);
+  --grain-opacity: 0.07;
+  --map-filter: grayscale(.3) brightness(.8) sepia(.2);
+  --stars: .9;
+  --pen: #A9C6DB;
+  --dog: #B27C4B;
+  --dog-shade: #845532;
+  --silhouette: #1A1210;
+  --patch-a: #9A3C46;
+  --patch-b: #4E6C80;
+  --patch-c: #C99A3E;
+  --patch-d: #4A3A30;
+  --patch-e: #6E506C;
   color-scheme: dark;
 }
 
 @theme {
   --color-*: initial;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-ui: .375rem;
+  --font-display: 'Corben', 'Cooper Black', Georgia, serif;
+  --font-sans: 'Kumbh Sans Variable', 'Kumbh Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Nanum Pen Script', 'Comic Sans MS', cursive;
+  --radius-ui: .6rem;
 }
 @theme inline {
-  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
   --color-surface: var(--surface);
-  --color-ink: var(--text);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
   --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-brass: var(--brass);
+  --color-quilt: var(--quilt);
+  --color-pen: var(--pen);
+  --color-quilt-soft: var(--quilt-soft);
+  --color-mustard: var(--mustard);
+  --color-night: var(--night);
+  --color-night-deep: var(--night-deep);
+  --color-night-ink: var(--night-ink);
+  --color-night-muted: var(--night-muted);
+  --color-wood: var(--wood);
+  --color-fob-ink: var(--fob-ink);
 }
 :root {
-  --measure: 42rem;
+  --measure: 40rem;
   --jamstacks-font-family: var(--font-sans);
-  --jamstacks-color-text: var(--text);
+  --jamstacks-color-text: var(--ink);
   --jamstacks-color-background: var(--surface);
-  --jamstacks-color-primary: var(--accent);
+  --jamstacks-color-primary: var(--primary);
   --jamstacks-color-border: var(--line);
   --jamstacks-color-muted: var(--muted);
-  --jamstacks-color-link: var(--accent-ink);
+  --jamstacks-color-link: var(--link);
   --jamstacks-border-radius: var(--radius-ui);
-  --jamstacks-control-height: 2.75rem;
+  --jamstacks-control-height: 2.85rem;
   --jamstacks-spacing: 1rem;
   --jamstacks-form-max-width: 40rem;
-  --jamstacks-toggle-color: var(--text);
-  --jamstacks-toggle-dark-color: var(--text);
+  --jamstacks-toggle-color: var(--ink);
+  --jamstacks-toggle-dark-color: var(--ink);
   --jamstacks-toggle-border: var(--line);
   --jamstacks-toggle-background: var(--surface);
   --jamstacks-toggle-dark-background: var(--surface);
   --jamstacks-toggle-focus-color: var(--focus);
 }
+
 @layer base {
-  html { background: var(--bg); color: var(--text); font-family: var(--font-sans); scroll-padding-top: 1.5rem; }
-  body { margin: 0; line-height: 1.6; }
-  main { min-height: 65vh; }
-  a { text-underline-offset: .2em; }
+  html { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 106.25%; scroll-padding-top: 1.5rem; }
+  body { margin: 0; line-height: 1.6; position: relative; overflow-x: clip; }
+  /* Paper grain over everything, in both themes. */
+  body::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 100; opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .14 0 0 0 0 .1 0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  main { min-height: 65vh; display: block; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+  h1, h2 { font-weight: 700; }
+  h3 { font-weight: 400; }
+  p { margin: 0; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08em; }
   a:hover { text-decoration: underline; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  [aria-current="page"] { text-decoration: underline; }
+  button { cursor: pointer; font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+  ::selection { background: var(--mustard); color: #2A1E18; }
 }
-@utility wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+@utility wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+@utility font-hand { font-family: var(--font-hand); font-weight: 400; letter-spacing: 0; line-height: 1.05; }
+@utility font-display { font-family: var(--font-display); }
+
 @layer components {
-  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--accent); border-radius: var(--radius-ui); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-  .button:hover { text-decoration: underline; }
-  .button-quiet { background: var(--surface); color: var(--accent-ink); border-color: var(--line); }
-  .text-link { color: var(--accent-ink); text-decoration: underline; }
-  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem; z-index: 200; background: var(--surface); }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .7rem 1.35rem;
+    border: 2px solid var(--primary); border-radius: 999px; background: var(--primary); color: var(--on-primary);
+    font-weight: 650; text-decoration: none; box-shadow: 0 3px 0 var(--primary-hover); transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+  }
+  .button:hover { background: var(--primary-hover); border-color: var(--primary-hover); text-decoration: none; transform: translateY(-1px); box-shadow: 0 4px 0 color-mix(in srgb, var(--primary-hover) 70%, black); }
+  .button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--primary-hover); }
+  .button-quiet { background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: none; }
+  .button-quiet:hover { background: var(--surface); border-color: var(--ink); color: var(--ink); box-shadow: none; }
+  .text-link { color: var(--link); text-decoration: underline; text-decoration-thickness: .08em; font-weight: 600; }
+  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem 1rem; z-index: 200; background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius-ui); }
   .skip-link:focus { top: 1rem; }
+
+  /* Running stitch inside a raised object. */
+  .stitched { position: relative; }
+  .stitched::before {
+    content: ''; position: absolute; inset: 7px; border: 2px dashed var(--stitch); border-radius: inherit; pointer-events: none;
+  }
+  .raised { background: var(--surface); box-shadow: var(--card-shadow); }
+
+  /* Sprig wallpaper: a small leaf-and-dot repeat, masked so it follows the theme colour. */
+  .wallpaper { position: relative; isolation: isolate; }
+  .wallpaper::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background-color: var(--sprig);
+    -webkit-mask-image: var(--sprig-mask); mask-image: var(--sprig-mask);
+    -webkit-mask-size: 64px 64px; mask-size: 64px 64px;
+  }
+  :root { --sprig-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='black'><path d='M16 27c0-6 4-11 9-12-1 5-4 10-9 12z'/><path d='M16 27c-5-1-8-5-8-10 5 1 7 5 8 10z'/><rect x='15.3' y='26' width='1.4' height='8' rx='.7'/><path d='M48 59c0-6 4-11 9-12-1 5-4 10-9 12z'/><path d='M48 59c-5-1-8-5-8-10 5 1 7 5 8 10z'/><circle cx='48' cy='18' r='2.2'/><circle cx='16' cy='50' r='2.2'/><circle cx='32' cy='34' r='1.2'/></g></svg>"); }
+
+  /* Ruled ledger paper for the guest register. */
+  .ledger {
+    background-color: var(--surface);
+    background-image:
+      linear-gradient(90deg, transparent 0 3.4rem, var(--margin-rule) 3.4rem calc(3.4rem + 2px), transparent calc(3.4rem + 2px)),
+      repeating-linear-gradient(180deg, transparent 0 calc(2.25rem - 1px), var(--rule) calc(2.25rem - 1px) 2.25rem);
+  }
+
+  /* Wooden rail for the key rack and the footer. */
+  .wood {
+    background-color: var(--wood);
+    background-image:
+      repeating-linear-gradient(176deg, transparent 0 5px, var(--wood-grain) 5px 6px, transparent 6px 13px),
+      repeating-linear-gradient(181deg, transparent 0 21px, var(--wood-grain) 21px 23px, transparent 23px 37px),
+      linear-gradient(180deg, rgba(255, 255, 255, .14), transparent 40%, rgba(0, 0, 0, .18));
+    box-shadow: inset 0 -3px 0 var(--wood-dark), 0 6px 14px -6px rgba(0, 0, 0, .45);
+  }
+
+  /* Small handwritten note, used only for register entries, signatures and fob name lines. */
+  .pen { font-family: var(--font-hand); font-size: 1.6em; line-height: 1; color: var(--pen); }
+
+  .eyebrow-hand { font-family: var(--font-hand); font-size: 1.75rem; line-height: 1; color: var(--primary); }
 }
-.map iframe { width: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); }
+
+/* Theme-matched dual hero art (zero JS flash on light/dark switch). */
+.hero-img-light { display: block; }
+.hero-img-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .hero-img-light { display: none; }
+  :root:not(.light) .hero-img-dark { display: block; }
+}
+:root.dark .hero-img-light { display: none; }
+:root.dark .hero-img-dark { display: block; }
+
+/* Key fobs: hang from the ring and swing a little when hovered or focused. */
+.fob { transform-origin: 50% 1.4rem; }
+.fob[data-closed='true'] { transform: rotate(9deg); }
+@media (hover: hover) {
+  .fob:hover, .fob:focus-within { animation: fob-swing 1.6s cubic-bezier(.36, .07, .19, .97) both; }
+  .fob[data-closed='true']:hover, .fob[data-closed='true']:focus-within { animation-name: fob-swing-closed; }
+}
+@keyframes fob-swing {
+  0% { transform: rotate(0); } 18% { transform: rotate(7deg); } 38% { transform: rotate(-5deg); }
+  58% { transform: rotate(3deg); } 78% { transform: rotate(-1.5deg); } 100% { transform: rotate(0); }
+}
+@keyframes fob-swing-closed {
+  0% { transform: rotate(9deg); } 30% { transform: rotate(14deg); } 60% { transform: rotate(6deg); } 100% { transform: rotate(9deg); }
+}
+
+/* Yard cam REC lamp glows only when the browser says the cam is on. */
+.rec-lamp { fill: #7A4B4B; background-color: #7A4B4B; }
+[data-cam='on'] .rec-lamp { fill: #FF4D4D; background-color: #FF4D4D; filter: drop-shadow(0 0 4px #FF4D4D); animation: rec 2.4s ease-in-out infinite; }
+@keyframes rec { 50% { opacity: .45; } }
+
+/* Species filters (components/species-filter.tsx) set data-filter on a container. */
+[data-filter='dog'] [data-species='cat'], [data-filter='cat'] [data-species='dog'],
+[data-filter='dog'] [data-for='cat'], [data-filter='cat'] [data-for='dog'] { display: none !important; }
+
+/* Hosted form host and the email-fallback state. */
+.map iframe { width: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); border-radius: var(--radius-ui); }
 .enquiry__host { display: block; }
 .enquiry__status { margin-top: 1rem; color: var(--muted); }
 .enquiry[data-state="present"] > .enquiry__status { display: none; }
+
+/* Horizontal key rack scroller on narrow screens. */
+.rack-scroll { scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--brass) transparent; }
+.rack-scroll > * { scroll-snap-align: center; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 @media print {
-  nav, .skip-link, .enquiry, button { display: none !important; }
-  html { background: white; color: black; }
-  a { color: inherit; }
+  /* Print in ink on white whatever the screen theme (outranks both dark-mode blocks). */
+  :root:not(.print-a):not(.print-b) {
+    --paper: #fff; --paper-deep: #fff; --surface: #fff; --ink: #000; --muted: #333; --line: #999;
+    --link: #000; --pen: #000; --stitch: #999; --rule: transparent; --margin-rule: transparent;
+    --night: #fff; --night-deep: #fff; --night-ink: #000; --night-muted: #333; --sprig: transparent;
+    --card-shadow: none; color-scheme: light;
+  }
+  nav, .skip-link, .enquiry, button, .button, .art, .no-print, details.site-menu { display: none !important; }
+  html, body { background: white !important; color: black !important; font-size: 11pt; }
+  body::after, .wallpaper::before { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  .ledger, .raised, .wood { background: white !important; box-shadow: none !important; color: black !important; }
+  .bg-night, .bg-night-deep { background: white !important; color: black !important; }
+  .text-night-ink, .text-night-muted { color: black !important; }
+  section { break-inside: avoid-page; }
 }

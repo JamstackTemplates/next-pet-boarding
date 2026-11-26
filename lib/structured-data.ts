@@ -1,13 +1,45 @@
 import { business } from '../content/business.ts';
+import { daycarePasses } from '../content/daycare.ts';
+import { suites } from '../content/suites.ts';
 import { absoluteUrl } from './paths.ts';
+import { site } from './site.ts';
 
-/** Replace Organization with the appropriate business schema when designing a template. */
+/**
+ * schema.org LocalBusiness (there is no closer type for pet boarding), derived from
+ * content/business.ts, content/suites.ts and content/daycare.ts. Offers describe prices only;
+ * every stay is still an enquiry.
+ */
 export function businessStructuredData() {
   const url = absoluteUrl('/');
+  const open = business.frontDesk.filter(entry => entry.opens && entry.closes);
   return {
-    '@context': 'https://schema.org', '@type': 'Organization',
+    '@context': 'https://schema.org', '@type': 'LocalBusiness',
     name: business.name, description: business.introduction, email: business.email,
-    ...(business.phone ? { telephone: business.phone } : {}), ...(url ? { url } : {}),
+    ...(business.phone ? { telephone: business.phone } : {}),
+    ...(url ? { url, image: `${site.url}/og.png` } : {}),
+    address: {
+      '@type': 'PostalAddress', streetAddress: business.address.street, addressLocality: business.address.locality,
+      addressRegion: business.address.region, postalCode: business.address.postcode, addressCountry: business.address.countryCode,
+    },
+    openingHoursSpecification: open.map(entry => ({
+      '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${entry.day}`, opens: entry.opens, closes: entry.closes,
+    })),
+    priceRange: '$$',
+    currenciesAccepted: 'USD',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog', name: 'Suites and daycare',
+      itemListElement: [
+        ...suites.filter(suite => suite.availability !== 'closed').map(suite => ({
+          '@type': 'Offer', name: `${suite.name} (${suite.species === 'dog' ? 'dogs' : 'cats'})`, description: suite.bestFor,
+          price: suite.nightlyUsd, priceCurrency: 'USD', unitText: 'per night',
+          ...(url ? { url: absoluteUrl(`/suites/#${suite.id}`) } : {}),
+        })),
+        ...daycarePasses.map(pass => ({
+          '@type': 'Offer', name: `Daycare: ${pass.name}`, description: pass.note,
+          price: pass.priceUsd, priceCurrency: 'USD', unitText: pass.unit,
+        })),
+      ],
+    },
   };
 }
 
