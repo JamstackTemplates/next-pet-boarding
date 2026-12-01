@@ -15,11 +15,13 @@ export const NAV = [
 ];
 
 function Wordmark() {
-  return <SiteLink href="/" className="group flex items-center gap-2.5 no-underline hover:no-underline">
+  const resort = business.shortName !== business.name ? 'Pet Resort' : '';
+  const subtitle = [resort, business.address?.locality].filter(Boolean).join(', ');
+  return <SiteLink href="/" aria-label={business.name} className="group flex min-w-0 items-center gap-2.5 py-1 no-underline hover:no-underline">
     <FobShape colour="raspberry" className="h-11 w-auto shrink-0 -rotate-6 transition-transform group-hover:rotate-3" />
-    <span className="flex flex-col leading-none">
+    <span className="flex min-w-0 flex-col leading-none wrap-anywhere">
       <span className="font-display text-[1.35rem] font-bold sm:text-[1.55rem]">{business.shortName}</span>
-      <span className="pen mt-0.5 text-[1.15rem]">Pet Resort, Boulder</span>
+      {subtitle && <span className="pen mt-0.5 text-[1.15rem]">{subtitle}</span>}
     </span>
   </SiteLink>;
 }
@@ -34,7 +36,7 @@ export function SiteHeader() {
           {item.label}
         </SiteLink>)}
       </nav>
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3">
         {business.phone ? <a href={telHref()} className="hidden items-center gap-1.5 text-[.95rem] font-semibold no-underline xl:inline-flex">
           <Icon name="phone" className="h-4.5 w-4.5" />{business.phone}
         </a> : null}

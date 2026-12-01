@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
 import { schedule } from '../content/schedule.ts';
 import { webcam } from '../content/webcam.ts';
+import { parseOpeningHours } from '../lib/hours.ts';
 import { camLabel, clockLabel, currentScheduleTime, deskLabel, hoursState } from '../lib/status.ts';
 
 const ZONE = 'America/Denver';
-const desk = (iso: string, zone = ZONE) => deskLabel(hoursState(business.frontDesk, zone, new Date(iso)));
+const openingHours = parseOpeningHours('Mo-Fr 07:00–18:30; Sa 08:00–16:00; Su 15:00–18:00');
+const desk = (iso: string, zone = ZONE) => deskLabel(hoursState(openingHours, zone, new Date(iso)));
 const cam = (iso: string) => camLabel(hoursState(webcam.hours, ZONE, new Date(iso)));
 const now = (iso: string) => currentScheduleTime(schedule.map(item => item.time), ZONE, new Date(iso));
 
@@ -41,7 +42,8 @@ test('front desk: local times hold across both DST changes', () => {
   assert.equal(desk('2026-11-01T22:00:00Z'), 'Front desk open until 6 pm');
 });
 
-test('front desk: unset or invalid zones stay neutral', () => {
+test('front desk: unset hours or unusable zones stay neutral', () => {
+  assert.equal(hoursState(parseOpeningHours(''), ZONE), null);
   assert.equal(desk('2026-11-16T14:00:00Z', ''), null);
   assert.equal(desk('2026-11-16T14:00:00Z', 'Mars/Base'), null);
 });

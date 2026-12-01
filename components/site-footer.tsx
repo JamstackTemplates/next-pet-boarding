@@ -1,5 +1,4 @@
 import { business, formatAddress, telHref } from '../content/business';
-import { DAYS } from '../lib/hours';
 import { clockLabel } from '../lib/status';
 import { FobShape, RailHook } from './art/key-fob';
 import { PorchLight } from './art/vignettes';
@@ -15,8 +14,8 @@ const FOOTER_FOBS = [
 /** "Mon–Fri 7 am–6:30 pm" style summary, grouping consecutive days with the same hours. */
 function hoursSummary() {
   const rows: { from: string; to: string; text: string }[] = [];
-  for (const day of DAYS) {
-    const entry = business.frontDesk.find(value => value.day === day)!;
+  for (const entry of business.frontDesk) {
+    const { day } = entry;
     const text = entry.opens && entry.closes ? `${clockLabel(entry.opens)}–${clockLabel(entry.closes)}` : 'Closed';
     const last = rows.at(-1);
     if (last && last.text === text) last.to = day; else rows.push({ from: day, to: day, text });
@@ -38,29 +37,29 @@ export function SiteFooter() {
         </li>)}
       </ul>
     </nav>
-    <div className="wrap grid gap-10 pt-10 pb-10 md:grid-cols-[1.3fr_1fr_1fr]">
+    <div className={business.frontDesk.length ? "wrap grid gap-10 pt-10 pb-10 md:grid-cols-[1.3fr_1fr_1fr]" : "wrap grid gap-10 pt-10 pb-10 md:grid-cols-[1.3fr_1fr]"}>
       <div className="flex gap-4">
         <PorchLight className="-mt-2 h-24 w-16 shrink-0" />
         <div>
-          <p className="font-display text-2xl font-bold">{business.name}</p>
-          <p className="mt-2 max-w-sm text-night-muted">{business.tagline}</p>
+          <p className="font-display text-2xl font-bold wrap-anywhere">{business.name}</p>
+          <p className="mt-2 max-w-sm text-night-muted">{business.address ? `Homely boarding and daycare for dogs and cats in ${business.address.locality}.` : 'Homely boarding and daycare for dogs and cats.'}</p>
           <SiteLink href="/contact/" className="button mt-5">Enquire about a stay</SiteLink>
         </div>
       </div>
       <address className="not-italic">
-        <h2 className="font-display text-lg">Visit</h2>
-        <p className="mt-2 text-night-muted">{formatAddress()}</p>
+        <h2 className="font-display text-lg">{business.address ? 'Visit' : 'Contact'}</h2>
+        {business.address && <p className="mt-2 text-night-muted wrap-anywhere">{formatAddress(business.address)}</p>}
         {business.phone ? <p className="mt-3"><a href={telHref()} className="font-semibold">{business.phone}</a></p> : null}
         <p className="mt-1"><a href={`mailto:${business.email}`} className="font-semibold break-all underline">{business.email}</a></p>
       </address>
-      <div>
+      {business.frontDesk.length > 0 && <div>
         <h2 className="font-display text-lg">Front desk</h2>
         <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-night-muted">
           {hoursSummary().map(row => <div key={row.days} className="contents"><dt>{row.days}</dt><dd className="m-0 tabular-nums">{row.text}</dd></div>)}
         </dl>
         <DeskStatus hours={business.frontDesk} className="mt-3 text-[.95rem] font-semibold" />
         <p className="mt-1 text-[.95rem] text-night-muted">{business.aroundTheClock}</p>
-      </div>
+      </div>}
     </div>
     <div className="border-t border-white/10">
       <div className="wrap flex flex-wrap justify-between gap-4 py-5 text-[.85rem] text-night-muted">

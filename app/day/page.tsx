@@ -3,15 +3,16 @@ import { ClockFace } from '../../components/art/vignettes';
 import { DayRegister, Overnight, QuietHour } from '../../components/day-sections';
 import { PageHead } from '../../components/page-head';
 import { CallToAction } from '../../components/ui';
+import { business } from '../../content/business';
 import { nightChecks, schedule } from '../../content/schedule';
 import { pageMetadata } from '../../lib/metadata';
 
 export const metadata: Metadata = pageMetadata('/day/', 'A day here',
-  'The daily routine at Whiskers & Wags: breakfast at 7:30, group play, a quiet hour at noon, trail walks, dinner and a bedtime biscuit.');
+  `The daily routine at ${business.shortName}: breakfast at 7:30, group play, a quiet hour at noon, trail walks, dinner and a bedtime biscuit.`);
 
 export default function DayPage() {
   return <>
-    <PageHead note="From curtains open to lamps down" title="A day at Whiskers & Wags" art={<ClockFace time="07:30" className="h-44 w-36 -rotate-6" />} seed={3}>
+    <PageHead note="From curtains open to lamps down" title={`A day at ${business.shortName}`} art={<ClockFace time="07:30" className="h-44 w-36 -rotate-6" />} seed={3}>
       The same gentle routine every day, so new guests settle quickly. Meals follow the times and
       amounts you give us.
     </PageHead>

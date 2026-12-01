@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Whiskers & Wags: "Country guesthouse: quilt, key fobs and the guest register".
+ * "Country guesthouse: quilt, key fobs and the guest register".
  * Light is daylight wallpaper; dark is the same house after hours with the lamps on.
  * Colour tokens are defined three times (light, automatic dark, explicit dark) and mapped below.
  */

@@ -33,7 +33,7 @@ export default function ContactPage() {
     </FrontDesk>
 
     <VisitDetails>
-      <VisitDetails.Heading>Call in or come by</VisitDetails.Heading>
+      <VisitDetails.Heading>{business.address ? 'Come by' : business.phone ? 'Give us a call' : 'When to reach us'}</VisitDetails.Heading>
     </VisitDetails>
   </>;
 }

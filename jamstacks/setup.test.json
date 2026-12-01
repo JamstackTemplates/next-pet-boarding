@@ -1,0 +1,28 @@
+{
+  "domain": "cedreandfern.example",
+  "values": {
+    "name": "Cèdre & Fern Pet Resort",
+    "timeZone": "Australia/Hobart",
+    "description": "Hobart pet stays and puppy daycare with shaded exercise runs, private rooms for cats, a dedicated overnight carer and flexible arrival times.",
+    "headline": "Room to roam. A cosy place to rest.",
+    "introduction": "From a quiet hideaway for a shy cat to a shady yard for an energetic dog, there is space here to settle in. Bring their favourite blanket and leave the rest to us.",
+    "email": "hello@cedreandfernboarding.example",
+    "phone": "+61 3 5550 0136",
+    "address": {
+      "streetAddress": "28 Collins Street",
+      "addressLocality": "Hobart",
+      "addressRegion": "TAS",
+      "postalCode": "7000",
+      "addressCountry": "AU"
+    },
+    "hours": {
+      "monday": "08:30–17:00",
+      "tuesday": "08:30–17:00",
+      "wednesday": "09:00–15:00",
+      "thursday": "09:00–15:00",
+      "friday": "08:30–16:30",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

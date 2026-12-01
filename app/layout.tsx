@@ -21,10 +21,10 @@ assertValidContent(siteContent);
 const description = site.description || business.introduction;
 
 export const metadata: Metadata = {
-  title: { default: `${business.name} · Boarding & daycare in Boulder`, template: `%s — ${business.name}` },
+  title: { default: `${business.name} · Boarding & daycare`, template: `%s — ${business.name}` },
   description,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
-  openGraph: { type: 'website', siteName: business.name, locale: 'en_US', title: business.name, description, images: [ogImage] },
+  openGraph: { type: 'website', siteName: business.name, title: business.name, description, images: [ogImage] },
   twitter: { card: 'summary_large_image', title: business.name, description, images: [ogImage.url] },
 };
 
@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en-US" suppressHydrationWarning>
+  return <html lang="en" suppressHydrationWarning>
     <head><ThemeScript /></head>
     <body><ThemeProvider>
       <a className="skip-link" href="#main">Skip to content</a>

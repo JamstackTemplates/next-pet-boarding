@@ -1,11 +1,17 @@
-// Shared business details for Whiskers & Wags Pet Resort, a fictitious sample for the Jamstacks gallery.
-// Edit values here once; pages, footer, metadata and structured data all read from this file.
-import type { OpeningHours } from '../lib/hours.ts';
+import { parseOpeningHours, type OpeningHours } from '../lib/hours.ts';
+import { site } from '../lib/site.ts';
+
+export const headline: string = "A home from home for dogs and cats.";
+export const introduction: string = "Warm suites, unhurried walks and a bedtime biscuit, ten minutes from Chautauqua Park. We look after a handful of guests at a time, so everyone is known by name.";
+export const publicEmail: string = "hello@next-pet-boarding.jamstacks.net";
+export const publicPhone: string = "+1 (303) 555-0182";
+export const postalAddress: string = "2740 Lee Hill Drive\nBoulder\nCO\n80302\nUS";
+export const deskHours: string = "Mo-Fr 07:00–18:30; Sa 08:00–16:00; Su 15:00–18:00";
+const directions = "Ten minutes north-west of Chautauqua Park and the Flatirons. Follow Broadway north, turn left onto Lee Hill Drive and look for the painted sign on the porch.";
 
 export interface Address {
   street: string;
   locality: string;
-  /** State or region code, e.g. CO. */
   region: string;
   postcode: string;
   /** ISO 3166-1 alpha-2 country code. */
@@ -13,63 +19,37 @@ export interface Address {
 }
 
 export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
   name: string;
-  /** Short name for tight spaces such as the mobile header. */
   shortName: string;
-  /** One-line summary used in metadata and the footer. */
-  tagline: string;
-  /** Plain-text introduction used by metadata and structured data. */
   introduction: string;
-  /** Public contact address, never a private notification destination. */
   email: string;
-  /** Public number as visitors should read it; blank hides it. */
   phone: string;
-  address: Address;
-  /** How to find the house from a public landmark. */
+  address: Address | null;
   directions: string;
-  /**
-   * Front desk hours: drop-off, pick-up and phone. Seven records, same-day intervals only,
-   * in site.config.json's timeZone. Pets are cared for around the clock regardless.
-   */
   frontDesk: OpeningHours[];
-  /** Short note shown wherever front desk status appears. */
   aroundTheClock: string;
-  /** Contact copy; the hosted form supports name, email and message only. */
   enquiries: {
-    /** Contact page heading. */
     title: string;
-    /** No booking, payment or delivery promises. */
     introduction: string;
-    /** Suggestions for the message, not additional form inputs. */
     usefulToInclude: string[];
   };
 }
 
+function parseAddress(value: string): Address | null {
+  if (!value.trim()) return null;
+  const [street, locality, region, postcode, countryCode] = value.split('\n');
+  return { street, locality, region, postcode, countryCode };
+}
+
 export const business: Business = {
-  name: 'Whiskers & Wags Pet Resort',
-  shortName: 'Whiskers & Wags',
-  tagline: 'Homely boarding and daycare for dogs and cats in Boulder, Colorado.',
-  introduction: 'A small, family-run guesthouse for dogs and cats ten minutes from Chautauqua Park: cosy suites, unhurried walks, a gentle daily routine and a daycare yard cam.',
-  email: 'hello@next-pet-boarding.jamstacks.net',
-  phone: '(303) 555-0182',
-  address: {
-    street: '2740 Lee Hill Drive',
-    locality: 'Boulder',
-    region: 'CO',
-    postcode: '80302',
-    countryCode: 'US',
-  },
-  directions: 'Ten minutes north-west of Chautauqua Park and the Flatirons. Follow Broadway north, turn left onto Lee Hill Drive and look for the painted sign on the porch.',
-  frontDesk: [
-    { day: 'Monday', opens: '07:00', closes: '18:30' },
-    { day: 'Tuesday', opens: '07:00', closes: '18:30' },
-    { day: 'Wednesday', opens: '07:00', closes: '18:30' },
-    { day: 'Thursday', opens: '07:00', closes: '18:30' },
-    { day: 'Friday', opens: '07:00', closes: '18:30' },
-    { day: 'Saturday', opens: '08:00', closes: '16:00' },
-    { day: 'Sunday', opens: '15:00', closes: '18:00' },
-  ],
+  name: site.name,
+  shortName: site.name.replace(/\s+Pet Resort$/i, ''),
+  introduction,
+  email: publicEmail,
+  phone: publicPhone,
+  address: parseAddress(postalAddress),
+  directions,
+  frontDesk: parseOpeningHours(deskHours),
   aroundTheClock: 'Pets are looked after around the clock.',
   enquiries: {
     title: 'Ask about a stay',
@@ -84,12 +64,18 @@ export const business: Business = {
   },
 };
 
-/** Single-line address for maps and the footer. */
-export function formatAddress(address: Address = business.address): string {
-  return `${address.street}, ${address.locality}, ${address.region} ${address.postcode}`;
+/** Single-line address for display and map directions. */
+export function formatAddress(address: Address): string {
+  const regionAndPostcode = [address.region, address.postcode].filter(Boolean).join(' ');
+  return [address.street, address.locality, regionAndPostcode].filter(Boolean).join(', ');
 }
 
-/** tel: link target for a display phone number. */
+export const mapAddress = business.address
+  ? `${formatAddress(business.address)}, ${business.address.countryCode}`
+  : '';
+
+/** tel: link target for an international or local display number. */
 export function telHref(phone: string = business.phone): string {
-  return `tel:+1${phone.replace(/\D/g, '')}`;
+  const number = phone.replace(/[^\d+]/g, '');
+  return number ? `tel:${number}` : '';
 }

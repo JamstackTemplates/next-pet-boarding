@@ -88,8 +88,11 @@ test('the yard cam note never publishes a feed link and keeps same-day hours', (
 test('structured data is a LocalBusiness derived from content, with only open suites offered', () => {
   const data = businessStructuredData();
   assert.equal(data['@type'], 'LocalBusiness');
-  assert.equal(data.address.streetAddress, business.address.street);
-  assert.equal(data.openingHoursSpecification.length, 7);
+  assert.equal(data.address?.streetAddress, business.address?.street);
+  assert.equal(data.address?.addressCountry, business.address?.countryCode);
+  assert.equal(data.telephone, business.phone || undefined);
+  const openDays = business.frontDesk.filter(day => day.opens).length;
+  assert.equal(data.openingHoursSpecification?.length, openDays || undefined);
   const names = data.hasOfferCatalog.itemListElement.map(offer => offer.name);
   assert.ok(names.some(name => name.startsWith('Garden Room')));
   assert.ok(!names.some(name => name.startsWith('Library Suite')), 'closed suites are not offered');

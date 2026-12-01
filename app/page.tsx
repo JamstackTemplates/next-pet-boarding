@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { BeforeSteps, DayTeaser, GuestBook, Hero, RackPreview, TwoWays, Visit, YardCam } from '../components/home-sections';
-import { business } from '../content/business';
+import { business, headline } from '../content/business';
 import { guestbook } from '../content/guestbook';
 import { schedule } from '../content/schedule';
 import { suites } from '../content/suites';
@@ -13,11 +13,8 @@ export const metadata: Metadata = pageMetadata('/', undefined, site.description 
 export default function HomePage() {
   return <>
     <Hero>
-      <Hero.Heading>A home from home for dogs and cats.</Hero.Heading>
-      <Hero.Introduction>
-        Warm suites, unhurried walks and a bedtime biscuit, ten minutes from Chautauqua Park. We look
-        after a handful of guests at a time, so everyone is known by name.
-      </Hero.Introduction>
+      <Hero.Heading>{headline}</Hero.Heading>
+      <Hero.Introduction>{business.introduction}</Hero.Introduction>
       <Hero.Actions>
         <Hero.Enquire>Enquire about a stay</Hero.Enquire>
         <Hero.Suites>See the suites</Hero.Suites>
@@ -94,7 +91,7 @@ export default function HomePage() {
     </GuestBook>
 
     <Visit>
-      <Visit.Heading>Find the porch</Visit.Heading>
+      <Visit.Heading>{business.address ? 'Find the porch' : 'Plan your stay'}</Visit.Heading>
       <Visit.Address />
       <Visit.Action>Ask whether your dates are free</Visit.Action>
     </Visit>

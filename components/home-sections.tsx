@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
-import { business, formatAddress } from '../content/business';
+import { business, formatAddress, mapAddress } from '../content/business';
 import { lowestDaycare } from '../content/daycare';
 import type { GuestNote } from '../content/guestbook';
 import type { ScheduleItem } from '../content/schedule';
 import { lowestNightly, type Suite } from '../content/suites';
 import { webcam } from '../content/webcam';
 import { usd } from '../lib/content';
-import { DAYS } from '../lib/hours';
 import { mapDirectionsUrl } from '../lib/maps';
 import { asset } from '../lib/paths';
 import { site } from '../lib/site';
@@ -26,7 +25,7 @@ type ContentProps = { children: ReactNode };
 
 /* ---------------------------------------------------------------- Hero */
 
-const HERO_ALT = 'Watercolour illustration of the Whiskers & Wags guesthouse under the Boulder Flatirons, with a tabby cat in the lit upstairs window and a golden retriever asleep on a patchwork quilt on the porch bench';
+const HERO_ALT = 'Watercolour illustration of a guesthouse in the foothills, with a tabby cat in the lit upstairs window and a golden retriever asleep on a patchwork quilt on the porch bench';
 
 function HeroSection({ children }: ContentProps) {
   return <section className="relative overflow-hidden" aria-labelledby="hero-heading">
@@ -52,7 +51,7 @@ function HeroSection({ children }: ContentProps) {
           />
         </div>
         <div className="absolute bottom-4 left-4 z-10 hidden max-w-[19rem] -rotate-2 rounded-lg border-2 border-ink bg-surface px-4 py-2.5 text-[.9rem] shadow-[var(--card-shadow)] sm:block lg:bottom-5 lg:left-4">
-          <DeskStatus hours={business.frontDesk} className="font-semibold" />
+          {business.frontDesk.length > 0 && <DeskStatus hours={business.frontDesk} className="font-semibold" />}
           <p className="text-muted">{business.aroundTheClock}</p>
         </div>
       </div>
@@ -63,7 +62,7 @@ function HeroSection({ children }: ContentProps) {
   </section>;
 }
 function HeroHeading({ children }: ContentProps) {
-  return <h1 id="hero-heading" className="max-w-[12ch] text-[clamp(2.55rem,7.4vw,5.6rem)] leading-[1.02]">{children}</h1>;
+  return <h1 id="hero-heading" className="max-w-[12ch] text-[clamp(2.55rem,7.4vw,5.6rem)] leading-[1.02] wrap-anywhere">{children}</h1>;
 }
 function HeroIntroduction({ children }: ContentProps) {
   return <p className="mt-4 max-w-[34rem] text-[clamp(1.04rem,1.7vw,1.28rem)] leading-[1.55] text-muted sm:mt-5">{children}</p>;
@@ -283,13 +282,14 @@ export const GuestBook = Object.assign(BookSection, { Heading: BookHeading, Text
 /* ------------------------------------------------------- Visit and hours */
 
 function VisitSection({ children }: ContentProps) {
-  return <section className="wrap grid items-start gap-12 pt-4 lg:grid-cols-[1fr_1fr]" aria-labelledby="visit">
+  return <section className={business.frontDesk.length ? "wrap grid items-start gap-12 pt-4 lg:grid-cols-2" : "wrap pt-4"} aria-labelledby="visit">
     <div>{children}</div>
     <HoursPlaque />
   </section>;
 }
 /** Front desk hours as a brass desk plaque. */
 export function HoursPlaque({ title = 'Front desk hours' }: { title?: string }) {
+  if (!business.frontDesk.length) return null;
   return <div className="relative rounded-[1.4rem] border-2 border-ink bg-[linear-gradient(145deg,var(--brass-light),var(--brass)_55%,var(--brass-light))] p-2.5 shadow-[var(--card-shadow)]">
     <div className="rounded-[1rem] border border-[#3A2A22]/40 bg-surface px-6 py-6 sm:px-8">
       <div className="flex items-center justify-between gap-4">
@@ -299,13 +299,12 @@ export function HoursPlaque({ title = 'Front desk hours' }: { title?: string }) 
       <table className="mt-4 w-full border-collapse text-left">
         <caption className="sr-only">{title}, by day</caption>
         <tbody>
-          {DAYS.map(day => {
-            const entry = business.frontDesk.find(value => value.day === day)!;
-            return <tr key={day} className="border-b border-dashed border-line last:border-0">
-              <th scope="row" className="py-2 pr-4 font-semibold">{day}</th>
+          {business.frontDesk.map(entry => (
+            <tr key={entry.day} className="border-b border-dashed border-line last:border-0">
+              <th scope="row" className="py-2 pr-4 font-semibold">{entry.day}</th>
               <td className="py-2 text-right tabular-nums">{entry.opens && entry.closes ? `${clockLabel(entry.opens)} to ${clockLabel(entry.closes)}` : 'Closed'}</td>
-            </tr>;
-          })}
+            </tr>
+          ))}
         </tbody>
       </table>
       <TimeZoneNote />
@@ -318,10 +317,11 @@ function VisitHeading({ children }: ContentProps) {
   return <SectionHeading id="visit" size="lg">{children}</SectionHeading>;
 }
 function VisitAddress() {
+  if (!business.address) return null;
   return <address className="mt-6 not-italic">
-    <p className="flex gap-3 text-[1.12rem] font-semibold"><Icon name="pin" className="mt-0.5 h-6 w-6 shrink-0 text-primary" />{formatAddress()}</p>
-    <p className="mt-3 max-w-(--measure) pl-9 text-muted">{business.directions}</p>
-    <p className="mt-4 pl-9"><a className="text-link" href={mapDirectionsUrl(formatAddress())}>Get directions in Google Maps</a></p>
+    <p className="flex gap-3 text-[1.12rem] font-semibold"><Icon name="pin" className="mt-0.5 h-6 w-6 shrink-0 text-primary" /><span className="wrap-anywhere">{formatAddress(business.address)}</span></p>
+    {business.directions && <p className="mt-3 max-w-(--measure) pl-9 text-muted">{business.directions}</p>}
+    <p className="mt-4 pl-9"><a className="text-link" href={mapDirectionsUrl(mapAddress)}>Get directions in Google Maps</a></p>
   </address>;
 }
 function VisitAction({ children }: ContentProps) {

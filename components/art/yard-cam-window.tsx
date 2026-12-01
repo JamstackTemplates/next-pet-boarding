@@ -11,7 +11,7 @@ export function YardCamWindow({ className = '' }: { className?: string }) {
   return <div className={`art relative ${className}`}>
     <img
       src={asset('/yard-cam.jpg')}
-      alt="Watercolour illustration of the daycare play yard seen through an old wooden window: a golden retriever and a border collie chase a tennis ball past a tyre and a little ramp, with the Flatirons beyond the picket fence"
+      alt="Watercolour illustration of the daycare play yard seen through an old wooden window: a golden retriever and a border collie chase a tennis ball past a tyre and a little ramp, with hills beyond the picket fence"
       width={1152}
       height={928}
       loading="lazy"

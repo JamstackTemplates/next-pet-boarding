@@ -28,7 +28,7 @@ run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand.
 | `/suites/` | Suites & daycare | All suites as key fobs with a Dogs/Cats filter, room cards, what every stay includes, daycare passes, room-service extras |
 | `/day/` | A day here | The daily schedule as a guest register with a Dogs/Cats filter and a "happening now" marker, quiet hour, overnight checks |
 | `/requirements/` | Before you stay | Vaccinations by species, house rules, packing list, check-in times, yard cam policy |
-| `/contact/` | Contact | Hosted enquiry form when configured, otherwise an email fallback; email, phone, address and hours always visible |
+| `/contact/` | Contact | Hosted enquiry form when configured, otherwise an email fallback; email always visible, plus phone, address and hours when supplied |
 | `/404.html` | | "This room's empty" with key-fob links home |
 
 ## Make it yours
@@ -41,7 +41,7 @@ typed files in `content/`, each documented field by field.
 
 | File | Owns | Most frequent edits |
 | --- | --- | --- |
-| `content/business.ts` | Name, email, phone, address, directions, front desk hours (`frontDesk`), Contact copy and "useful to include" tips | Hours, phone |
+| `content/business.ts` | Homepage headline and introduction, email, phone, address, directions, front desk hours (`deskHours`), Contact copy and "useful to include" tips | Phone, address and hours |
 | `content/suites.ts` | Suites: `id`, room `number`, `name`, `species`, `sizeFeet`, `bestFor`, `features`, `nightlyUsd`, `extraPetUsd`, `maxPets`, `availability`, `featured`, `fob` colour | `nightlyUsd`, `availability`, `featured` |
 | `content/daycare.ts` | Daycare passes (`priceUsd`, `unit`, `note`, card `days`) and daycare hours | Prices |
 | `content/extras.ts` | Room-service add-ons and prices | Prices |
@@ -72,7 +72,10 @@ Common edits:
 
 Run `npm test` after editing content. Validation failures name the collection and item to fix, for
 example `suites "hearth-suite": nightlyUsd must be a positive whole number of dollars`, and the build
-runs the same checks. Rename the business in `business.name` and `site.config.json`'s `name`.
+runs the same checks. Set the name, search description and time zone in `site.config.json`.
+The homepage headline and introduction, public contact details and front desk hours are in
+`content/business.ts`. Leave the phone, postal address or desk schedule empty to hide it. Leave the
+time zone empty to omit live status text and keep any posted hours visible.
 Do not add business content to `site.config.json`: the Jamstacks provisioner replaces that file wholesale.
 
 ## Appearance

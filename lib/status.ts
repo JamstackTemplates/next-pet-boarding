@@ -24,6 +24,7 @@ export type HoursState =
 
 /** Open/closed state for same-day weekly hours (opening inclusive, closing exclusive). */
 export function hoursState(hours: readonly OpeningHours[], timeZone: string, now = new Date()): HoursState | null {
+  if (!hours.length) return null;
   validateHours(hours);
   const local = zonedNow(timeZone, now);
   if (!local) return null;

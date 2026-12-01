@@ -1,6 +1,7 @@
-import { business } from '../content/business.ts';
+import { business, headline } from '../content/business.ts';
 import { daycarePasses } from '../content/daycare.ts';
 import { suites } from '../content/suites.ts';
+import { ogImage } from './metadata.ts';
 import { absoluteUrl } from './paths.ts';
 import { site } from './site.ts';
 
@@ -11,19 +12,22 @@ import { site } from './site.ts';
  */
 export function businessStructuredData() {
   const url = absoluteUrl('/');
+  const { address } = business;
   const open = business.frontDesk.filter(entry => entry.opens && entry.closes);
   return {
     '@context': 'https://schema.org', '@type': 'LocalBusiness',
-    name: business.name, description: business.introduction, email: business.email,
+    name: business.name, description: site.description || business.introduction, slogan: headline, email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
-    ...(url ? { url, image: `${site.url}/og.png` } : {}),
-    address: {
-      '@type': 'PostalAddress', streetAddress: business.address.street, addressLocality: business.address.locality,
-      addressRegion: business.address.region, postalCode: business.address.postcode, addressCountry: business.address.countryCode,
-    },
-    openingHoursSpecification: open.map(entry => ({
+    ...(url ? { url, image: ogImage.url } : {}),
+    ...(address ? { address: {
+      '@type': 'PostalAddress', streetAddress: address.street, addressLocality: address.locality,
+      ...(address.region ? { addressRegion: address.region } : {}),
+      ...(address.postcode ? { postalCode: address.postcode } : {}),
+      addressCountry: address.countryCode,
+    } } : {}),
+    ...(open.length ? { openingHoursSpecification: open.map(entry => ({
       '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${entry.day}`, opens: entry.opens, closes: entry.closes,
-    })),
+    })) } : {}),
     priceRange: '$$',
     currenciesAccepted: 'USD',
     hasOfferCatalog: {

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { business, formatAddress, telHref } from '../content/business';
+import { business, formatAddress, mapAddress, telHref } from '../content/business';
 import { mapDirectionsUrl } from '../lib/maps';
 import { site } from '../lib/site';
 import { Icon } from './art/icons';
@@ -84,16 +84,21 @@ export const FrontDesk = Object.assign(DeskSection, {
 
 /** Phone, address and hours under the desk. */
 function DetailsSection({ children }: ContentProps) {
-  return <section className="wrap mt-16 grid items-start gap-12 lg:grid-cols-2" aria-labelledby="visit-details">
-    <div>
+  const hasContactDetails = Boolean(business.phone || business.address);
+  const hasHours = business.frontDesk.length > 0;
+  if (!hasContactDetails && !hasHours) return null;
+
+  return <section className={hasContactDetails && hasHours ? "wrap mt-16 grid items-start gap-12 lg:grid-cols-2" : "wrap mt-16"} aria-labelledby="visit-details">
+    <div className={hasContactDetails ? undefined : "mb-6"}>
       {children}
-      <ul className="mt-6 grid gap-4 text-[1.08rem]">
+      {hasContactDetails && <ul className="mt-6 grid gap-4 text-[1.08rem]">
         {business.phone ? <li className="flex gap-3"><Icon name="phone" className="mt-0.5 h-6 w-6 shrink-0 text-primary" /><a className="font-semibold" href={telHref()}>{business.phone}</a></li> : null}
-        <li className="flex gap-3"><Icon name="pin" className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
-          <span><span className="font-semibold">{formatAddress()}</span><br /><span className="text-muted">{business.directions}</span><br />
-            <a className="text-link" href={mapDirectionsUrl(formatAddress())}>Get directions in Google Maps</a></span>
-        </li>
-      </ul>
+        {business.address && <li className="flex gap-3"><Icon name="pin" className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
+          <span className="wrap-anywhere"><span className="block font-semibold">{formatAddress(business.address)}</span>
+            {business.directions && <span className="block text-muted">{business.directions}</span>}
+            <a className="text-link" href={mapDirectionsUrl(mapAddress)}>Get directions in Google Maps</a></span>
+        </li>}
+      </ul>}
     </div>
     <HoursPlaque />
   </section>;

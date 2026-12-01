@@ -47,15 +47,23 @@ export function checkIds(collection: string, items: readonly { id: string }[]): 
 }
 
 export function checkBusiness(business: Business): void {
-  for (const key of ['name', 'shortName', 'tagline', 'introduction', 'email', 'directions', 'aroundTheClock'] as const) {
+  for (const key of ['name', 'shortName', 'introduction', 'email', 'aroundTheClock'] as const) {
     if (blank(business[key])) fail(`business.${key}: required`);
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(business.email)) fail('business.email: valid public email required');
-  if (business.phone && business.phone.replace(/\D/g, '').length !== 10) fail('business.phone: use a 10-digit US number such as (303) 555-0182, or leave it blank');
-  for (const key of ['street', 'locality', 'region', 'postcode', 'countryCode'] as const) {
-    if (blank(business.address[key])) fail(`business.address.${key}: required`);
+  if (business.phone && (!/^\+?[0-9(). -]{5,32}$/.test(business.phone) || business.phone.replace(/\D/g, '').length < 5)) {
+    fail('business.phone: use a valid phone number or leave it blank');
   }
-  try { validateHours(business.frontDesk); } catch (error) { fail(`business.frontDesk: ${(error as Error).message}`); }
+  if (business.address) {
+    const { street, locality, countryCode } = business.address;
+    if (blank(street) || blank(locality) || !/^[A-Z]{2}$/.test(countryCode)) {
+      fail('business.address: street, locality and a two-letter country code are required');
+    }
+  }
+  if (business.frontDesk.length) {
+    try { validateHours(business.frontDesk); }
+    catch (error) { fail('business.frontDesk: ' + (error as Error).message); }
+  }
   if (blank(business.enquiries.title) || blank(business.enquiries.introduction)) fail('business.enquiries: title and introduction are required');
   if (!business.enquiries.usefulToInclude.length || business.enquiries.usefulToInclude.some(blank)) fail('business.enquiries.usefulToInclude: add non-empty message suggestions');
 }
